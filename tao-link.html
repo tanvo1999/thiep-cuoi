@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Tạo link mời riêng</title>
 <link rel="icon" href="anh/icon.png">
-<link rel="stylesheet" href="assets/thiep.css?v=6">
+<link rel="stylesheet" href="assets/thiep.css?v=7">
 <style>
   html { background: var(--giay) }
   .trang { max-width: 68rem; margin: 0 auto; padding: 3rem var(--le) 5rem }
@@ -108,6 +108,8 @@
   });
   ve();
   addEventListener('pageshow', ve);
+  /* dán thêm một loạt tên vào sau danh sách cũ thì tự xuống dòng, để tên đầu không dính vào tên cuối */
+  o.t.addEventListener('paste', e => { const i = o.t.selectionStart, chu = e.clipboardData?.getData('text') || ''; if (chu.includes('\n') && i > 0 && o.t.value[i - 1] !== '\n') o.t.setRangeText('\n', i, i, 'end') });
 })();
 </script>
 </body>

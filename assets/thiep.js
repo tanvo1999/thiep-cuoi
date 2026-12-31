@@ -273,20 +273,19 @@ async function moCong() {
   goc.classList.remove('dau');
   goc.classList.add('mo');
   try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !canh.animate) {
-      canh.style.transform = '';
-      await cong.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished;
-    } else {
+    if (canh.animate) {
+      /* máy bật Giảm chuyển động vẫn đi qua cổng, nhưng dịu hơn: vòng đá nở nhẹ rồi tan dần, không lướt sát qua mặt */
+      const nhe = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const N = 50, kCong = [], kCanh = [], h = hinh;
       for (let i = 0; i <= N; i++) {
         const p = i / N, di = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;      // quãng đường đã đi, 0 → 1
-        const c = Math.min(1 / Math.max(1 - di / .86, 1e-4), 14), s = 1 / (1 / h.s0 + di * (1 - 1 / h.s0)), u = (s - h.s0) / (1 - h.s0 || 1);
-        kCong.push({ transform: `scale(${c.toFixed(4)})`, opacity: c >= 14 ? 0 : 1 });
+        const c = nhe ? 1 + 1.4 * di : Math.min(1 / Math.max(1 - di / .86, 1e-4), 14), ro = nhe ? Math.max(0, Math.min(1, (.85 - di) / .55)) : +(c < 14), s = 1 / (1 / h.s0 + di * (1 - 1 / h.s0)), u = (s - h.s0) / (1 - h.s0 || 1);
+        kCong.push({ transform: `scale(${c.toFixed(4)})`, opacity: ro });
         kCanh.push({ transform: khung(s, h.cx + (h.x1 - h.cx) * u, h.y0 + (h.y1 - h.y0) * u) });
       }
       const lau = { duration: 2800, fill: 'forwards' };
       $('#congChu').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
-      for (const e of $$('.vuon__ten, .vuon__ngay')) e.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'none' }], { delay: 1700, duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      for (const e of $$('.vuon__ten, .vuon__ngay')) e.animate([{ opacity: 0, filter: nhe ? 'none' : 'blur(10px)' }, { opacity: 1, filter: 'none' }], { delay: 1700, duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       vuon.animate([{ opacity: 0 }, { opacity: 1 }], { pseudoElement: '::after', delay: 1100, duration: 1700, easing: 'ease-out', fill: 'backwards' });
       ria.animate([{ opacity: 0 }, { opacity: 1, offset: .16 }, { opacity: 1, offset: .86 }, { opacity: 0 }], lau.duration);   // ảnh có hạn, nên lúc cổng đã mở rộng mà ảnh chưa phủ kín thì rìa mờ lấp vào
       const anhDi = canh.animate(kCanh, lau);
@@ -316,6 +315,7 @@ anhAlbum.forEach((a, i) => a.addEventListener('click', e => {
   e.preventDefault();
   if (!dai.children.length) dai.append(...anhAlbum.map(x => tao('div', {}, tao('img', { loading: 'lazy', decoding: 'async', alt: $('img', x).alt, src: x.href }))));
   xem.showModal(); goc.style.overflow = 'hidden';
+  history.scrollRestoration = 'manual';         // xoay ngang máy lúc xem ảnh rồi đóng lại thì vẫn ở đúng tấm vừa xem
   history.pushState({ xem: 1 }, '');            // nút Quay lại của điện thoại thì đóng ảnh, không văng khỏi thiệp
   dangXem = i; denAnh(i); ghiSo();
 }));
@@ -324,7 +324,7 @@ const diAnh = b => denAnh(Math.min(anhAlbum.length - 1, Math.max(0, dangXem + b)
 xem.addEventListener('click', e => { const n = e.target.closest('button'); if (n) 'dong' in n.dataset ? xem.close() : diAnh(+n.dataset.di) });
 xem.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); diAnh(e.key === 'ArrowLeft' ? -1 : 1) } });
 xem.addEventListener('close', () => { goc.style.overflow = ''; anhAlbum[dangXem].focus({ preventScroll: true }); if (history.state?.xem) history.back() });
-addEventListener('popstate', () => { if (xem.open) xem.close() });
+addEventListener('popstate', () => { history.scrollRestoration = 'auto'; if (xem.open) xem.close() });
 addEventListener('resize', () => { if (xem.open) denAnh(dangXem) });
 
 /* ---------- Xác nhận tham dự và lời chúc: gửi tới noiNhan trong thong-tin.js, chưa có nơi nhận thì ẩn cả phần này ---------- */

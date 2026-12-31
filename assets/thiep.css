@@ -66,7 +66,8 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 /* màn đầu hiện một lượt khi đã có tên, phông chữ và cổng đá; ảnh ở các phần dưới thì đợi ảnh vườn tải xong.
    Chỉ ẩn ảnh, không ẩn chữ: trang ít chữ quá thì Safari trên iPhone để màn hình trắng tới khi tải xong mọi thứ */
 .cong::after { content: ""; position: absolute; inset: 0; background: var(--dem); opacity: 0; pointer-events: none; transition: opacity .7s }
-.cho .cong::after { opacity: 1; pointer-events: auto }
+.cho .cong::after { content: "Đang tải thiệp…"; display: grid; place-items: center; opacity: 1; pointer-events: auto; color: transparent; animation: cho-lau .4s 5s forwards }   /* mạng đứng quá 5 giây thì cho khách biết là đang tải */
+@keyframes cho-lau { to { color: #aebbb2 } }
 .dau main > :not(.vuon) :is(img, picture) { display: none }
 .cong__chu { position: relative; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1.25rem; text-align: center }
 .cong__moi { font-size: 1.1875rem; line-height: 1.35 }
@@ -96,7 +97,8 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 .vuon__ten { position: absolute; z-index: 1; left: 0; right: 0; --nua: 1.04em; top: max(var(--ten-y, 16%), calc(var(--nua) + .75rem)); transform: translateY(-50%); padding: 0 1rem; line-height: 1.04; text-shadow: 0 2px 28px rgb(13 19 14 / .55);
   font-size: calc(min(15.5vw, 170vw / var(--dai, 9), 6rem) * var(--co, 1)) }
 .vuon__ten > span { display: block }
-.vuon__ngay { position: absolute; z-index: 1; left: 4.25rem; right: 4.25rem; bottom: max(1.75rem, env(safe-area-inset-bottom)); font-size: 1.3125rem; font-weight: 500; text-shadow: 0 1px 12px rgb(13 19 14 / .7) }
+.vuon__ngay { position: absolute; z-index: 1; left: 4.25rem; right: 4.25rem; bottom: max(1.75rem, env(safe-area-inset-bottom)); font-size: 1.3125rem; font-weight: 500; line-height: 1.15; text-shadow: 0 1px 12px rgb(13 19 14 / .7) }
+@media (max-width: 19.5rem) { .vuon__ngay { bottom: 4.75rem } }   /* màn quá hẹp thì ngày nằm trên nút nhạc */
 /* chưa qua cổng thì chưa hiện tên, để tên không lộ qua lỗ cổng */
 .khoa:not(.mo) :is(.vuon__ten, .vuon__ngay), .khoa:not(.mo) .vuon::after { opacity: 0 }
 @media (min-aspect-ratio: 4/5) {
