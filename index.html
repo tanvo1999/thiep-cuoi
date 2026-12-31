@@ -28,8 +28,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/viaoda.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-500.woff2" crossorigin>
-<link rel="preload" as="script" href="assets/thiep.js?v=4">
-<link rel="stylesheet" href="assets/thiep.css?v=4">
+<link rel="preload" as="script" href="assets/thiep.js?v=5">
+<link rel="stylesheet" href="assets/thiep.css?v=5">
 </head>
 <body>
 
@@ -258,7 +258,7 @@
   function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
   var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
   nap('thong-tin.js?' + Math.floor(new Date().getTime() / 3e5), function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
-  if (!cu) nap('assets/thiep.js?v=4', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=5', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
 })();
 </script>
 </body>

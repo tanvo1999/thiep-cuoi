@@ -380,11 +380,11 @@ form.addEventListener('submit', async e => {
   const so = den === 1 ? quaLe ? toi.so : +oSo.value : 0;
   if (!toi) daGui.push(toi = { ten, ma: [...crypto.getRandomValues(new Uint8Array(16))].map(b => hai(b.toString(16))).join('') });
   nho();                                        // nhớ mã trước khi gửi: mạng chập chờn phải gửi lại thì vẫn là một câu
-  const goi = new FormData(form);
+  const goi = new URLSearchParams(new FormData(form)), dut = new AbortController(), hen = setTimeout(() => dut.abort(), 45000);      // mạng treo thì thôi chờ, báo để khách gửi lại
   for (const [k, v] of Object.entries({ ten, den, so, loi, nha, ma: toi.ma })) goi.set(k, v);
   dangGui = true; nutGui.setAttribute('aria-disabled', 'true'); nutGui.textContent = 'Đang gửi…'; baoTin.textContent = '';
   try {
-    const tl = await fetch(CHO, { method: 'POST', body: goi }), kq = await tl.json();
+    const tl = await fetch(CHO, { method: 'POST', body: goi, signal: dut.signal }), kq = await tl.json();
     if (!kq.ok) throw new Error(kq.loi);
     if (T.hienLoiChuc !== false) { dsLoi = [...(loi ? [{ ten, loi }] : []), ...dsLoi.filter(x => x.ten !== toi.ten || x.loi !== toi.loi)]; veLoiChuc() }
     const moi = { ma: toi.ma, ten, den, so, loi };
@@ -395,7 +395,7 @@ form.addEventListener('submit', async e => {
     const goiAi = lienHe.find(l => !chuaDien(l.soDienThoai));
     bao('loi', location.protocol === 'file:' ? 'Đang mở thiệp trực tiếp trên máy nên chưa gửi được. Đưa thiệp lên server có PHP thì phần này chạy.'
       : `Chưa gửi được. Xin quý khách thử lại${goiAi ? `, hoặc gọi ${bo(goiAi.ten).toLowerCase()} theo số ${bo(goiAi.soDienThoai)}` : ' giúp chúng tôi'}.`);
-  } finally { dangGui = false; nutGui.removeAttribute('aria-disabled'); nhanNut() }
+  } finally { clearTimeout(hen); dangGui = false; nutGui.removeAttribute('aria-disabled'); nhanNut() }
 });
 
 let dsLoi = [], soHien = 9;
