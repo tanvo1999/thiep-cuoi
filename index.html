@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="khoa">
+<html lang="vi" class="khoa cho dau">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,15 +22,24 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no">
 <link rel="icon" href="anh/icon.png">
 <link rel="apple-touch-icon" href="anh/icon.png">
-<link rel="preload" as="image" href="anh/cong-da.webp">
-<link rel="stylesheet" href="assets/thiep.css?v=3">
+<!-- tải trước những thứ màn đầu cần -->
+<link rel="preload" as="image" type="image/avif" href="anh/cong-da.avif" fetchpriority="high">
+<link rel="preload" as="image" href="anh/vuon-doc-mo.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/viaoda.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-500.woff2" crossorigin>
+<link rel="preload" as="script" href="assets/thiep.js?v=4">
+<link rel="stylesheet" href="assets/thiep.css?v=4">
 </head>
 <body>
 
 <!-- Cổng đá: màn đầu tiên khách thấy, bấm "Mở thiệp" thì đi xuyên qua cổng vào vườn -->
 <div class="cong" id="cong">
   <div class="cong__tuong" id="tuong">
-    <img class="cong__da" src="anh/cong-da.webp" width="1200" height="1200" alt="">
+    <picture>
+      <source type="image/avif" srcset="anh/cong-da.avif">
+      <img class="cong__da" src="anh/cong-da.webp" width="1200" height="1200" alt="" fetchpriority="high">
+    </picture>
   </div>
   <div class="cong__chu" id="congChu">
     <p class="cong__moi">Trân trọng kính mời <strong data-khach></strong></p>
@@ -51,11 +60,11 @@
         <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="anh/vuon-doc.avif">
         <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="anh/vuon-doc.webp">
         <source type="image/avif" srcset="anh/vuon-ngang.avif">
-        <img class="vuon__anh" id="anhVuon" src="anh/vuon-ngang.webp" alt="Chú rể và cô dâu đứng nhìn nhau giữa vườn">
+        <img class="vuon__anh" id="anhVuon" src="anh/vuon-ngang.webp" fetchpriority="low" alt="Chú rể và cô dâu đứng nhìn nhau giữa vườn">
       </picture>
       <picture>
         <source media="(max-aspect-ratio: 4/5)" srcset="anh/ria-doc.webp">
-        <img class="vuon__ria" id="ria" src="anh/ria-ngang.webp" alt="">
+        <img class="vuon__ria" id="ria" src="anh/ria-ngang.webp" fetchpriority="low" alt="">
       </picture>
     </div>
     <h1 class="vuon__ten" id="tenDoi" tabindex="-1"><span data-o="chuRe.ten"></span> <span class="lien">&amp; <span data-o="coDau.ten"></span></span></h1>
@@ -98,6 +107,7 @@
   <section class="le" aria-labelledby="h-le">
     <div class="le__canh">
       <picture>
+        <source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/loi-vao-le-doc.avif" width="1000" height="1333">
         <source media="(max-width: 47.99rem)" srcset="anh/loi-vao-le-doc.webp" width="1000" height="1333">
         <img src="anh/loi-vao-le.webp" width="2200" height="1467" loading="lazy" alt="Chú rể cầm bó hoa đứng đợi, cô dâu bước vào với khăn voan dài">
       </picture>
@@ -112,21 +122,21 @@
       <p>Bấm vào ảnh để xem lớn.</p>
     </div>
     <div class="album__luoi" id="album">
-      <a class="ngang" href="anh/album-01.webp"><img src="anh/album-01-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người nhìn nhau, chú rể cầm bó hoa hồng trắng"></a>
-      <a href="anh/album-02.webp"><img src="anh/album-02-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể nắm tay, cô dâu cúi cười"></a>
-      <a href="anh/album-03.webp"><img src="anh/album-03-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu với khăn voan ren và bó hoa hồng"></a>
-      <a href="anh/album-04.webp"><img src="anh/album-04-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể hôn trán cô dâu, khăn voan trải dài trên cỏ"></a>
-      <a href="anh/album-05.webp"><img src="anh/album-05-nho.webp" width="800" height="1200" loading="lazy" alt="Khăn voan viền ren xoè tròn trên lối gạch"></a>
-      <a class="ngang" href="anh/album-06.webp"><img src="anh/album-06-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người đứng trong cổng đá tròn giữa vườn hồng"></a>
-      <a class="ngang" href="anh/album-07.webp"><img src="anh/album-07-nho.webp" width="1200" height="800" loading="lazy" alt="Trước vọng lâu màu đồng xanh và hai tượng hươu"></a>
-      <a href="anh/album-08.webp"><img src="anh/album-08-nho.webp" width="800" height="1200" loading="lazy" alt="Bên đài phun nước và tháp đá"></a>
-      <a href="anh/album-09.webp"><img src="anh/album-09-nho.webp" width="800" height="1200" loading="lazy" alt="Khiêu vũ dưới tượng thiên thần, nhìn từ trên cao"></a>
-      <a href="anh/album-10.webp"><img src="anh/album-10-nho.webp" width="800" height="1200" loading="lazy" alt="Hai người nép sau bó hoa, tháp chuông phía sau"></a>
-      <a href="anh/album-11.webp"><img src="anh/album-11-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu nắm tay chú rể giữa bụi hồng"></a>
-      <a class="ngang" href="anh/album-12.webp"><img src="anh/album-12-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người cầm lời thề, hai bên là hàng nến trắng"></a>
-      <a class="lon" href="anh/album-13.webp"><img src="anh/album-13.webp" width="1200" height="1800" loading="lazy" alt="Nụ hôn dưới khăn voan"></a>
-      <a class="ba" href="anh/album-14.webp"><img src="anh/album-14-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu trong nhà kính phủ cây xanh"></a>
-      <a class="ba" href="anh/album-15.webp"><img src="anh/album-15-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể trong áo vest trắng"></a>
+      <a class="ngang" href="anh/album-01.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-01-dt.avif"><img src="anh/album-01-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người nhìn nhau, chú rể cầm bó hoa hồng trắng"></picture></a>
+      <a href="anh/album-02.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-02-dt.avif"><img src="anh/album-02-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể nắm tay, cô dâu cúi cười"></picture></a>
+      <a href="anh/album-03.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-03-dt.avif"><img src="anh/album-03-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu với khăn voan ren và bó hoa hồng"></picture></a>
+      <a href="anh/album-04.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-04-dt.avif"><img src="anh/album-04-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể hôn trán cô dâu, khăn voan trải dài trên cỏ"></picture></a>
+      <a href="anh/album-05.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-05-dt.avif"><img src="anh/album-05-nho.webp" width="800" height="1200" loading="lazy" alt="Khăn voan viền ren xoè tròn trên lối gạch"></picture></a>
+      <a class="ngang" href="anh/album-06.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-06-dt.avif"><img src="anh/album-06-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người đứng trong cổng đá tròn giữa vườn hồng"></picture></a>
+      <a class="ngang" href="anh/album-07.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-07-dt.avif"><img src="anh/album-07-nho.webp" width="1200" height="800" loading="lazy" alt="Trước vọng lâu màu đồng xanh và hai tượng hươu"></picture></a>
+      <a href="anh/album-08.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-08-dt.avif"><img src="anh/album-08-nho.webp" width="800" height="1200" loading="lazy" alt="Bên đài phun nước và tháp đá"></picture></a>
+      <a href="anh/album-09.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-09-dt.avif"><img src="anh/album-09-nho.webp" width="800" height="1200" loading="lazy" alt="Khiêu vũ dưới tượng thiên thần, nhìn từ trên cao"></picture></a>
+      <a href="anh/album-10.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-10-dt.avif"><img src="anh/album-10-nho.webp" width="800" height="1200" loading="lazy" alt="Hai người nép sau bó hoa, tháp chuông phía sau"></picture></a>
+      <a href="anh/album-11.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-11-dt.avif"><img src="anh/album-11-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu nắm tay chú rể giữa bụi hồng"></picture></a>
+      <a class="ngang" href="anh/album-12.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-12-dt.avif"><img src="anh/album-12-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người cầm lời thề, hai bên là hàng nến trắng"></picture></a>
+      <a class="lon" href="anh/album-13.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-13-dt.avif"><img src="anh/album-13.webp" width="1200" height="1800" loading="lazy" alt="Nụ hôn dưới khăn voan"></picture></a>
+      <a class="ba" href="anh/album-14.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-14-dt.avif"><img src="anh/album-14-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu trong nhà kính phủ cây xanh"></picture></a>
+      <a class="ba" href="anh/album-15.webp"><picture><source media="(max-width: 47.99rem)" type="image/avif" srcset="anh/album-15-dt.avif"><img src="anh/album-15-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể trong áo vest trắng"></picture></a>
     </div>
   </section>
 
@@ -176,8 +186,14 @@
 
   <footer class="ket">
     <div class="ket__cong">
-      <img class="ket__anh" src="anh/vay-tay.webp" width="1100" height="1100" loading="lazy" alt="Chú rể vẫy tay chào, cô dâu giơ cao bó hoa">
-      <img class="ket__da" src="anh/cong-da.webp" width="1200" height="1200" loading="lazy" alt="">
+      <picture>
+        <source type="image/avif" srcset="anh/vay-tay.avif">
+        <img class="ket__anh" src="anh/vay-tay.webp" width="1100" height="1100" loading="lazy" alt="Chú rể vẫy tay chào, cô dâu giơ cao bó hoa">
+      </picture>
+      <picture>
+        <source type="image/avif" srcset="anh/cong-da.avif">
+        <img class="ket__da" src="anh/cong-da.webp" width="1200" height="1200" loading="lazy" alt="">
+      </picture>
     </div>
     <h2><span id="ketChao">Hẹn gặp</span> <span class="cum"><span data-khach-ngan></span>!</span></h2>
     <p class="ket__ten"><span data-o="chuRe.ten"></span> <span class="lien">&amp; <span data-o="coDau.ten"></span></span></p>
@@ -242,7 +258,7 @@
   function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
   var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
   nap('thong-tin.js?' + Math.floor(new Date().getTime() / 3e5), function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
-  if (!cu) nap('assets/thiep.js?v=3', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=4', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
 })();
 </script>
 </body>

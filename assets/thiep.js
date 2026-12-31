@@ -257,13 +257,18 @@ history.scrollRestoration = 'manual'; scrollTo(0, 0);
 doCanh();
 addEventListener('resize', doCanh);
 document.fonts?.ready.then(doCanh);
+/* mạng chậm quá 3 giây thì cho hiện luôn, thiếu gì vào sau */
+const phong = ['400 1em Viaoda', '400 1em "Alegreya Sans"', '500 1em "Alegreya Sans"'].map(f => document.fonts?.load(f, 'ạ'));
+Promise.race([Promise.all([...phong, $('.cong__da').decode()]).catch(() => {}), cho(3000)]).then(() => { doCanh(); goc.classList.remove('cho') });
+anhVuon.decode().catch(() => {}).then(() => goc.classList.remove('dau'));
 
 async function moCong() {
   if (daMo) return;
   daMo = true;
   nhac.bat();                                   // phải gọi ngay trong cú chạm thì trình duyệt mới cho phát nhạc
   const nut = $('#moThiep');
-  if (!anhVuon.complete) { nut.disabled = true; nut.textContent = 'Đang mở…'; await Promise.race([anhVuon.decode().catch(() => {}), cho(4000)]) }
+  if (!anhVuon.complete) { nut.disabled = true; nut.textContent = 'Đang mở…'; await Promise.race([anhVuon.decode().catch(() => {}), cho(3000)]) }
+  goc.classList.remove('dau');
   goc.classList.add('mo');
   try {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !canh.animate) {
