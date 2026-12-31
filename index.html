@@ -28,8 +28,13 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/viaoda.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-500.woff2" crossorigin>
-<link rel="preload" as="script" href="assets/thiep.js?v=5">
-<link rel="stylesheet" href="assets/thiep.css?v=5">
+<link rel="preload" as="script" href="assets/thiep.js?v=6">
+<script>
+/* thong-tin.js kèm mốc thời gian: sửa xong là khách thấy ngay, không dính bản cũ trong bộ nhớ đệm. Gọi tải ngay ở đây, kẻo trình duyệt xếp nó sau ảnh vườn */
+var THONG_TIN = 'thong-tin.js?' + Math.floor(new Date().getTime() / 3e5);
+(function (l) { l.rel = 'preload'; l.as = 'script'; l.href = THONG_TIN; document.head.appendChild(l) })(document.createElement('link'));
+</script>
+<link rel="stylesheet" href="assets/thiep.css?v=6">
 </head>
 <body>
 
@@ -91,7 +96,7 @@
       <p data-an>Bà <span data-o="coDau.me"></span></p>
       <p class="nha__o" data-an>Nhà gái: <span data-o="coDau.diaChi"></span></p>
     </div>
-    <p class="bao-tin__moi">Trân trọng kính mời <strong data-khach-ngan></strong> đến chung vui cùng hai gia đình chúng tôi. Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình.</p>
+    <p class="bao-tin__moi">Trân trọng kính mời <strong class="cum" data-khach-ngan></strong> đến chung vui cùng hai gia đình chúng tôi. Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình.</p>
   </section>
 
   <section class="ngay" aria-labelledby="h-ngay">
@@ -215,7 +220,7 @@
 
 <noscript><p style="position:fixed;inset:auto 0 0;z-index:99;margin:0;padding:1rem;background:#fff;color:#000;text-align:center">Vui lòng bật JavaScript để xem thiệp.</p></noscript>
 <script>
-/* Nạp thong-tin.js rồi thiep.js. thong-tin.js kèm mốc thời gian: sửa xong là khách thấy ngay, không dính bản cũ trong bộ nhớ đệm.
+/* Nạp thong-tin.js rồi thiep.js.
    Đoạn này cố ý viết bằng JavaScript đời cũ: máy quá cũ không chạy nổi thiệp thì khách vẫn đọc được thiệp dạng chữ. */
 (function () {
   var d = document, bo = function (v) { return String(v || '').replace(/[\[\]]/g, '') };
@@ -242,6 +247,7 @@
       them(o, 'p', (i ? '& ' : '') + bo(nguoi[i].hoTen || nguoi[i].ten), 'thay__to');
       m = []; if (nguoi[i].cha) m.push('ông ' + bo(nguoi[i].cha)); if (nguoi[i].me) m.push('bà ' + bo(nguoi[i].me));
       if (m.length) them(o, 'p', (bo(nguoi[i].vaiVe) || 'Con') + ' của ' + m.join(' và '));
+      if (nguoi[i].diaChi) them(o, 'p', (i ? 'Nhà gái: ' : 'Nhà trai: ') + bo(nguoi[i].diaChi));
     }
     for (i = 0; i < ds.length; i++) {
       s = ds[i]; m = /^(\d+)[\/.-](\d+)[\/.-](\d{4})$/.exec(bo(s.ngay).replace(/\s/g, ''));
@@ -249,6 +255,7 @@
       them(o, 'p', bo(s.ten), 'thay__to thay__le');
       m = [bo(s.gio), m ? ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][new Date(m[3], m[2] - 1, m[1]).getDay()] + ', ngày ' + m[0] : ''];
       if (m[0] || m[1]) them(o, 'p', m[0] + (m[0] && m[1] ? ', ' : '') + m[1]);
+      if (s.amLich) them(o, 'p', 'Âm lịch: ' + bo(s.amLich));
       if (s.ghiChu) them(o, 'p', bo(s.ghiChu));
       them(o, 'p', bo(s.noi) + (s.noi && s.diaChi ? ', ' : '') + bo(s.diaChi));
       if (/^https?:/.test(s.banDo || '')) them(o, 'a', 'Chỉ đường').href = s.banDo;
@@ -257,8 +264,8 @@
   }
   function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
   var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
-  nap('thong-tin.js?' + Math.floor(new Date().getTime() / 3e5), function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
-  if (!cu) nap('assets/thiep.js?v=5', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+  nap(THONG_TIN, function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=6', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
 })();
 </script>
 </body>

@@ -40,6 +40,7 @@ window.THIEP = {
             Link tạo ở trang tao-link.html có chọn Nhà trai (hoặc Nhà gái) thì chỉ thấy lễ của
             nhà đó và lễ chung. Link thường thì thấy hết.
      chinh: true = ngày này được lấy làm ngày cưới ở đầu thiệp, tờ lịch, đếm ngược.
+     amLich: chỉ dùng cho máy đời quá cũ. Máy khác thiệp tự tính; đổi ngày thì sửa cả dòng này.
      banDo: dán link Google Maps thì thiệp hiện nút "Chỉ đường".
             Nhà hàng để trống thì thiệp tự tìm theo tên. Tư gia để trống thì không có nút,
             vì tìm theo tên ấp rất dễ dẫn khách đi sai chỗ.
@@ -51,6 +52,7 @@ window.THIEP = {
       nha: '',
       chinh: true,
       ngay: '17/01/2027', gio: '11:00', ghiChu: '',
+      amLich: '10 tháng 12 năm Bính Ngọ',
       noi: 'Tư gia nhà trai',
       diaChi: 'Ấp Tân Quới, Đồng Khởi, Vĩnh Long (Bến Tre)',
       banDo: 'https://maps.app.goo.gl/zZomc11n5CyaJN1U7',

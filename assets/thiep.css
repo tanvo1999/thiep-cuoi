@@ -8,6 +8,7 @@
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); font-display: swap }
 
 :root {
+  color-scheme: only light;      /* máy bật chế độ tối cho mọi trang web thì cũng đừng tự đảo màu thiệp */
   --dem: #0d130e;        /* tường tối quanh cổng đá */
   --la: #141e17;         /* xanh lá sẫm: nền vườn, chữ trên nền sáng */
   --giay: #d9d9dd;       /* xám ngọc: phải khớp màu phông trong ảnh studio */
@@ -62,10 +63,11 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 .cong__tuong { position: absolute; inset: 0; transform-origin: var(--cx, 50%) var(--cy, 42%); will-change: transform;
   background: radial-gradient(circle at var(--cx, 50%) var(--cy, 42%), transparent calc(var(--r, 34vw) - 1px), #1a251c var(--r, 34vw), #131c15 calc(var(--r, 34vw) * 1.7), var(--dem) calc(var(--r, 34vw) * 3)) }
 .cong__da { position: absolute; left: var(--cx, 50%); top: var(--cy, 42%); width: calc(var(--r, 34vw) * 2.62); max-width: none; transform: translate(-50%, -50%) }
-/* màn đầu hiện một lượt khi đã có tên, phông chữ và cổng đá; ảnh ở các phần dưới thì đợi ảnh vườn tải xong */
+/* màn đầu hiện một lượt khi đã có tên, phông chữ và cổng đá; ảnh ở các phần dưới thì đợi ảnh vườn tải xong.
+   Chỉ ẩn ảnh, không ẩn chữ: trang ít chữ quá thì Safari trên iPhone để màn hình trắng tới khi tải xong mọi thứ */
 .cong::after { content: ""; position: absolute; inset: 0; background: var(--dem); opacity: 0; pointer-events: none; transition: opacity .7s }
 .cho .cong::after { opacity: 1; pointer-events: auto }
-.dau main > :not(.vuon) { display: none }
+.dau main > :not(.vuon) :is(img, picture) { display: none }
 .cong__chu { position: relative; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1.25rem; text-align: center }
 .cong__moi { font-size: 1.1875rem; line-height: 1.35 }
 .cong__moi strong { display: block; font: 400 clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem)/1.25 var(--tieu-de); text-wrap: balance }
@@ -94,8 +96,7 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 .vuon__ten { position: absolute; z-index: 1; left: 0; right: 0; --nua: 1.04em; top: max(var(--ten-y, 16%), calc(var(--nua) + .75rem)); transform: translateY(-50%); padding: 0 1rem; line-height: 1.04; text-shadow: 0 2px 28px rgb(13 19 14 / .55);
   font-size: calc(min(15.5vw, 170vw / var(--dai, 9), 6rem) * var(--co, 1)) }
 .vuon__ten > span { display: block }
-.vuon__ngay { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(1.75rem, env(safe-area-inset-bottom)); font-size: 1.3125rem; font-weight: 500; text-shadow: 0 1px 12px rgb(13 19 14 / .7) }
-@media (max-width: 19.5rem) { .vuon__ngay { bottom: 4.75rem } }   /* màn quá hẹp thì ngày nằm trên nút nhạc */
+.vuon__ngay { position: absolute; z-index: 1; left: 4.25rem; right: 4.25rem; bottom: max(1.75rem, env(safe-area-inset-bottom)); font-size: 1.3125rem; font-weight: 500; text-shadow: 0 1px 12px rgb(13 19 14 / .7) }
 /* chưa qua cổng thì chưa hiện tên, để tên không lộ qua lỗ cổng */
 .khoa:not(.mo) :is(.vuon__ten, .vuon__ngay), .khoa:not(.mo) .vuon::after { opacity: 0 }
 @media (min-aspect-ratio: 4/5) {
@@ -106,7 +107,7 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 }
 
 /* ---------- Báo tin ---------- */
-.bao-tin { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(8rem, 50% - .75rem), 1fr));   /* hai nhà hai cột; chữ to quá thì thành một cột */
+.bao-tin { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(15.5ch, 50% - .75rem), 1fr));   /* hai nhà hai cột; chữ to quá thì thành một cột. 15.5ch vừa một dòng "Ông Bùi Văn Nguyên" */
    column-gap: 1.25rem; padding: var(--khoang) var(--le) 0; text-align: center; overflow: hidden }
 .bao-tin__dau { grid-column: 1 / -1; position: relative; z-index: 1; font-size: 1.3125rem }
 .bao-tin__dau p { margin-top: .375rem }

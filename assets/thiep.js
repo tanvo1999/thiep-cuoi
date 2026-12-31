@@ -104,7 +104,7 @@ const amLich = (() => {
     return { d: ngay - dau + 1, t: thang, nhuan: laNhuan, nam: `${can} ${chi}` };
   };
 })();
-const ngayThangAm = a => `${a.d < 10 ? 'mùng ' : ''}${a.d} tháng ${a.t}${a.nhuan ? ' nhuận' : ''}`;
+const ngayThangAm = a => `${a.d < 10 ? 'mùng ' : ''}${a.d} tháng\u00a0${a.t}${a.nhuan ? ' nhuận' : ''}`;
 
 /* ---------- Điền chữ ---------- */
 const suKien = (T.suKien || []).filter(s => !nha || !s.nha || s.nha === nha)
@@ -113,7 +113,9 @@ const suKien = (T.suKien || []).filter(s => !nha || !s.nha || s.nha === nha)
     if (bo(s.gio) && !g && !chuaDien(s.gio)) loiDien.push(`${ten}: giờ "${bo(s.gio)}" chưa đúng dạng giờ:phút, vd 11:00`);
     if (bo(s.banDo) && !banDo && !chuaDien(s.banDo)) loiDien.push(`${ten}: link bản đồ phải là link chép từ Google Maps, bắt đầu bằng https://`);
     if (bo(s.toaDo) && !toaDo && !chuaDien(s.toaDo)) loiDien.push(`${ten}: toạ độ phải là dãy số chép từ Google Maps, vd 10.127338, 106.344948`);
-    return { ...s, ten, ng: docNgay(s.ngay, ten), g, banDo, toaDo };
+    const ng = docNgay(s.ngay, ten), am = ng && `${ngayThangAm(amLich(ng))} năm ${amLich(ng).nam}`.replace(/\s/g, ' ');
+    if (am && bo(s.amLich) && bo(s.amLich) !== am && !chuaDien(s.amLich)) loiDien.push(`${ten}: dòng amLich không khớp với ngày, đúng ra là "${am}"`);
+    return { ...s, ten, ng, g, banDo, toaDo };
   });
 const chinh = suKien.find(s => s.chinh) || suKien[suKien.length - 1];
 const ngayCuoi = chinh?.ng;
@@ -253,7 +255,7 @@ function doCanh() {
   for (const [k, v] of [['--r', r], ['--cx', cx], ['--cy', cy]]) tuong.style.setProperty(k, `${v}px`);
   canh.style.transform = khung(s0, cx, y0);
 }
-history.scrollRestoration = 'manual'; scrollTo(0, 0);
+history.scrollRestoration = 'manual'; scrollTo(0, 0);      // tải lại thì bắt đầu từ cổng
 doCanh();
 addEventListener('resize', doCanh);
 document.fonts?.ready.then(doCanh);
@@ -296,6 +298,7 @@ async function moCong() {
     cong.remove();
     thiep.inert = false;
     goc.classList.remove('khoa', 'mo');
+    history.scrollRestoration = 'auto';           // đi xem bản đồ rồi quay lại thì về đúng chỗ đang đọc
     ria.remove();
     tenDoi.focus({ preventScroll: true });
   }
@@ -313,13 +316,15 @@ anhAlbum.forEach((a, i) => a.addEventListener('click', e => {
   e.preventDefault();
   if (!dai.children.length) dai.append(...anhAlbum.map(x => tao('div', {}, tao('img', { loading: 'lazy', decoding: 'async', alt: $('img', x).alt, src: x.href }))));
   xem.showModal(); goc.style.overflow = 'hidden';
+  history.pushState({ xem: 1 }, '');            // nút Quay lại của điện thoại thì đóng ảnh, không văng khỏi thiệp
   dangXem = i; denAnh(i); ghiSo();
 }));
 dai.addEventListener('scroll', () => { const i = Math.round(dai.scrollLeft / dai.clientWidth); if (i !== dangXem) { dangXem = i; ghiSo() } }, { passive: true });
 const diAnh = b => denAnh(Math.min(anhAlbum.length - 1, Math.max(0, dangXem + b)), true);
 xem.addEventListener('click', e => { const n = e.target.closest('button'); if (n) 'dong' in n.dataset ? xem.close() : diAnh(+n.dataset.di) });
 xem.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); diAnh(e.key === 'ArrowLeft' ? -1 : 1) } });
-xem.addEventListener('close', () => { goc.style.overflow = ''; anhAlbum[dangXem].focus({ preventScroll: true }) });
+xem.addEventListener('close', () => { goc.style.overflow = ''; anhAlbum[dangXem].focus({ preventScroll: true }); if (history.state?.xem) history.back() });
+addEventListener('popstate', () => { if (xem.open) xem.close() });
 addEventListener('resize', () => { if (xem.open) denAnh(dangXem) });
 
 /* ---------- Xác nhận tham dự và lời chúc: gửi tới noiNhan trong thong-tin.js, chưa có nơi nhận thì ẩn cả phần này ---------- */
@@ -410,7 +415,7 @@ if (CHO && T.hienLoiChuc !== false && location.protocol !== 'file:')
 
 /* ---------- Nhãn bản nháp: liệt kê chỗ còn trong ngoặc vuông ---------- */
 {
-  const TEN = { ten: 'tên', hoTen: 'họ tên', vaiVe: 'thứ bậc', cha: 'tên cha', me: 'tên mẹ', diaChi: 'địa chỉ', ngay: 'ngày', gio: 'giờ', ghiChu: 'ghi chú', noi: 'nơi tổ chức', banDo: 'link bản đồ', toaDo: 'toạ độ', soDienThoai: 'số điện thoại' };
+  const TEN = { ten: 'tên', hoTen: 'họ tên', vaiVe: 'thứ bậc', cha: 'tên cha', me: 'tên mẹ', diaChi: 'địa chỉ', ngay: 'ngày', amLich: 'ngày âm lịch', gio: 'giờ', ghiChu: 'ghi chú', noi: 'nơi tổ chức', banDo: 'link bản đồ', toaDo: 'toạ độ', soDienThoai: 'số điện thoại' };
   const nhom = [['Chú rể', T.chuRe], ['Cô dâu', T.coDau], ...(T.suKien || []).map(s => [bo(s.ten), s]), ...(T.lienHe || []).map(l => [`Điện thoại ${bo(l.ten).toLowerCase()}`, l])]
     .map(([ten, o]) => [ten, Object.entries(o || {}).filter(([, v]) => chuaDien(v)).map(([k]) => TEN[k] || k)]).filter(([, v]) => v.length);
   let dong = nhom.map(([ten, v]) => `${ten}: ${v.join(', ')}`), dem = nhom.reduce((s, [, v]) => s + v.length, 0);

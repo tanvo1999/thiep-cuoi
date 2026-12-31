@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Tạo link mời riêng</title>
 <link rel="icon" href="anh/icon.png">
-<link rel="stylesheet" href="assets/thiep.css?v=2">
+<link rel="stylesheet" href="assets/thiep.css?v=6">
 <style>
   html { background: var(--giay) }
   .trang { max-width: 68rem; margin: 0 auto; padding: 3rem var(--le) 5rem }
@@ -45,9 +45,7 @@
       </fieldset>
       <div class="truong">
         <label for="t">Tên khách, mỗi dòng một khách</label>
-        <textarea id="t" rows="8" spellcheck="false">Anh Nam và gia đình
-Cô Bảy
-Bạn Hà cùng người thương</textarea>
+        <textarea id="t" rows="8" spellcheck="false" placeholder="Anh Nam và gia đình&#10;Cô Bảy&#10;Bạn Hà cùng người thương"></textarea>
       </div>
       <div class="truong">
         <label for="m">Lời nhắn gửi kèm</label>
@@ -101,8 +99,15 @@ Bạn Hà cùng người thương</textarea>
     $('#tat').hidden = ds.length < 2;
   }
   $('#tat').onclick = e => chep(ds.map(x => `${x.ten}\t${x.link}`).join('\n'), e.currentTarget);
-  $('#f').addEventListener('input', ve);
+  /* nhớ danh sách ngay trong máy này, để đang gửi dở mà trình duyệt tải lại trang thì không mất */
+  const mau = o.m.value;
+  try { const c = JSON.parse(localStorage.getItem('tao-link')); if (c) { o.t.value = c.t; o.m.value = c.m || mau; $('#f').nha.value = c.nha } } catch {}
+  $('#f').addEventListener('input', () => {
+    try { localStorage.setItem('tao-link', JSON.stringify({ t: o.t.value, m: o.m.value === mau ? '' : o.m.value, nha: $('#f').nha.value })) } catch {}
+    ve();
+  });
   ve();
+  addEventListener('pageshow', ve);
 })();
 </script>
 </body>
