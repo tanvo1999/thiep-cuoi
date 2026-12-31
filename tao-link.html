@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link mời riêng</title>
+<link rel="icon" href="anh/icon.png">
+<link rel="stylesheet" href="assets/thiep.css?v=2">
+<style>
+  html { background: var(--giay) }
+  .trang { max-width: 68rem; margin: 0 auto; padding: 3rem var(--le) 5rem }
+  .trang > p { max-width: 42rem; margin-top: .75rem }
+  .khung { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 4rem; margin-top: 2rem }
+  .khung form { margin: 0; align-content: start }
+  .ba-chon { grid-template-columns: repeat(3, 1fr) }
+  .kq ul { margin: 1rem 0 0; padding: 0; list-style: none }
+  .kq li { padding: 1rem 0; border-top: 1px solid #b4bab8 }
+  .kq li strong { font: 400 1.5rem/1.3 var(--tieu-de) }
+  .kq li a { display: block; overflow: hidden; color: var(--phu); font-size: 1rem; text-overflow: ellipsis; white-space: nowrap }
+  .kq li div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .625rem }
+  .kq li .nut { min-height: 2.75rem; padding: .25rem 1.125rem; font-size: 1.0625rem }
+  @media (min-width: 60rem) { .khung { grid-template-columns: 26rem minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<main class="trang">
+  <h2>Tạo link mời riêng</h2>
+  <p>Mỗi khách nhận một link có tên mình trên cổng thiệp. Trang này chỉ để hai bạn dùng, không cần gửi cho khách.</p>
+  <div class="khung">
+    <form id="f" onsubmit="return false">
+      <div class="truong">
+        <label for="u">Địa chỉ thiệp trên mạng</label>
+        <input id="u" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://ten-mien-cua-ban.vn/thiep-cuoi/" aria-describedby="loiU">
+        <p class="loi" id="loiU" hidden>Điền địa chỉ thật của thiệp, bắt đầu bằng https://</p>
+      </div>
+      <fieldset class="truong">
+        <legend>Khách của nhà nào?</legend>
+        <div class="chon ba-chon">
+          <label><input type="radio" name="nha" value="trai"><span>Nhà trai</span></label>
+          <label><input type="radio" name="nha" value="gai"><span>Nhà gái</span></label>
+          <label><input type="radio" name="nha" value="" checked><span>Cả hai</span></label>
+        </div>
+        <p class="phu" id="goiY">Để cuối cùng đếm được khách từng nhà. Nội dung thiệp giống nhau.</p>
+      </fieldset>
+      <div class="truong">
+        <label for="t">Tên khách, mỗi dòng một khách</label>
+        <textarea id="t" rows="8" spellcheck="false">Anh Nam và gia đình
+Cô Bảy
+Bạn Hà cùng người thương</textarea>
+      </div>
+      <div class="truong">
+        <label for="m">Lời nhắn gửi kèm</label>
+        <textarea id="m" rows="4"></textarea>
+        <p class="phu">{khách} và {link} sẽ tự thay theo từng người.</p>
+      </div>
+    </form>
+    <section class="kq" aria-labelledby="h">
+      <h2 id="h" style="font-size:2rem">Link của từng khách</h2>
+      <ul id="ds"></ul>
+      <p class="phu" id="trong" hidden>Điền địa chỉ thiệp và tên khách thì link hiện ở đây.</p>
+      <button class="nut nut--dam" id="tat" type="button" style="margin-top:1rem">Chép tất cả link</button>
+    </section>
+  </div>
+</main>
+<script src="thong-tin.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), bo = v => String(v || '').replace(/[[\]]/g, '').trim(), T = window.THIEP || {};
+  const o = { u: $('#u'), t: $('#t'), m: $('#m') };
+  o.u.value = location.protocol === 'file:' ? '' : new URL('./', location.href).href;
+  const sk = T.suKien || [], chinh = sk.find(s => s.chinh) || sk[sk.length - 1];
+  o.m.value = `Trân trọng kính mời {khách} đến chung vui trong ngày cưới của ${bo(T.chuRe && T.chuRe.ten) || 'chú rể'} và ${bo(T.coDau && T.coDau.ten) || 'cô dâu'}${chinh ? ', ' + bo(chinh.ngay) : ''}.\nThiệp mời: {link}`;
+  if (sk.some(s => s.nha)) $('#goiY').textContent = 'Khách nhà nào chỉ thấy lễ của nhà đó và phần chung.';
+  async function chep(chu, nut) {
+    const cu = nut.dataset.cu || (nut.dataset.cu = nut.textContent);
+    try { await navigator.clipboard.writeText(chu) }
+    catch { const t = document.createElement('textarea'); t.value = chu; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove() }
+    nut.textContent = 'Đã chép'; setTimeout(() => nut.textContent = cu, 1500);
+  }
+  let ds = [];
+  function ve() {
+    let goc; try { goc = new URL(o.u.value.trim()); if (!/^https?:$/.test(goc.protocol)) goc = null } catch {}
+    $('#loiU').hidden = !!goc;
+    const nha = $('#f').nha.value;
+    ds = goc ? o.t.value.normalize('NFC').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map(ten => {
+      const u = new URL(goc); u.hash = ''; u.search = '?khach=' + encodeURIComponent(ten) + (nha ? '&nha=' + nha : '');
+      return { ten, link: u.href };
+    }) : [];
+    $('#trong').hidden = ds.length > 0;
+    $('#ds').replaceChildren(...ds.map(({ ten, link }) => {
+      const li = document.createElement('li'), b = document.createElement('strong'), a = document.createElement('a'), d = document.createElement('div');
+      b.textContent = ten; a.textContent = a.href = link; a.target = '_blank'; a.rel = 'noopener';
+      for (const [chu, kieu, noi] of [['Chép lời mời', 'nut--dam', () => o.m.value.replaceAll('{khách}', ten).replaceAll('{link}', link)], ['Chép link', 'nut--vien', () => link]]) {
+        const n = document.createElement('button'); n.type = 'button'; n.className = 'nut ' + kieu; n.textContent = chu; n.setAttribute('aria-label', `${chu} cho ${ten}`); n.onclick = () => chep(noi(), n); d.append(n);
+      }
+      li.append(b, a, d);
+      if (ten.length > 80) { const p = document.createElement('p'); p.className = 'loi'; p.textContent = 'Tên dài quá 80 ký tự nên trên thiệp sẽ bị cắt. Nên viết gọn lại.'; b.after(p) }
+      return li;
+    }));
+    $('#tat').hidden = ds.length < 2;
+  }
+  $('#tat').onclick = e => chep(ds.map(x => `${x.ten}\t${x.link}`).join('\n'), e.currentTarget);
+  $('#f').addEventListener('input', ve);
+  ve();
+})();
+</script>
+</body>
+</html>

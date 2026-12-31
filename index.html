@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi" class="khoa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ===== SỬA Ở ĐÂY: phần hiện ra khi gửi link qua Zalo, Messenger, Facebook =====
+     Đổi tên, ngày, giờ hay tên lễ trong thong-tin.js thì sửa cả title, og:title, og:description ở đây.
+     Dời thiệp sang địa chỉ web khác thì sửa dòng og:image. Phải là link đầy đủ có https:// thì Zalo mới hiện ảnh. -->
+<title>Thiệp cưới Minh Tân &amp; Hồng Thơm</title>
+<meta property="og:title" content="Thiệp cưới Minh Tân &amp; Hồng Thơm">
+<meta property="og:description" content="Trân trọng kính mời đến dự lễ tân hôn, 11 giờ, Chủ Nhật, ngày 17/01/2027.">
+<meta property="og:image" content="https://tanvo1999.github.io/thiep-cuoi/anh/chia-se.jpg">
+<!-- ===== HẾT PHẦN CẦN SỬA. Nội dung còn lại sửa trong thong-tin.js ===== -->
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d130e">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<link rel="icon" href="anh/icon.png">
+<link rel="apple-touch-icon" href="anh/icon.png">
+<link rel="preload" as="image" href="anh/cong-da.webp">
+<link rel="stylesheet" href="assets/thiep.css?v=2">
+</head>
+<body>
+
+<!-- Cổng đá: màn đầu tiên khách thấy, bấm "Mở thiệp" thì đi xuyên qua cổng vào vườn -->
+<div class="cong" id="cong">
+  <div class="cong__tuong" id="tuong">
+    <img class="cong__da" src="anh/cong-da.webp" width="1200" height="1200" alt="">
+  </div>
+  <div class="cong__chu" id="congChu">
+    <p class="cong__moi">Trân trọng kính mời <strong data-khach></strong></p>
+    <div class="cong__o" id="congO" aria-hidden="true"></div>
+    <div class="cong__duoi">
+      <p class="cong__ten"><span data-o="chuRe.ten"></span> <span class="lien">&amp; <span data-o="coDau.ten"></span></span></p>
+      <p class="cong__ngay" data-ngay="so"></p>
+      <button class="nut nut--dong" id="moThiep" type="button">Mở thiệp</button>
+    </div>
+  </div>
+</div>
+
+<main id="thiep" inert>
+
+  <header class="vuon" id="vuon">
+    <div class="vuon__canh" id="canh">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="anh/vuon-doc.avif">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="anh/vuon-doc.webp">
+        <source type="image/avif" srcset="anh/vuon-ngang.avif">
+        <img class="vuon__anh" id="anhVuon" src="anh/vuon-ngang.webp" alt="Chú rể và cô dâu đứng nhìn nhau giữa vườn">
+      </picture>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="anh/ria-doc.webp">
+        <img class="vuon__ria" id="ria" src="anh/ria-ngang.webp" alt="">
+      </picture>
+    </div>
+    <h1 class="vuon__ten" id="tenDoi" tabindex="-1"><span data-o="chuRe.ten"></span> <span class="lien">&amp; <span data-o="coDau.ten"></span></span></h1>
+    <p class="vuon__ngay" data-ngay="ngan"></p>
+  </header>
+
+  <section class="bao-tin" aria-labelledby="h-bao-tin">
+    <div class="bao-tin__dau">
+      <h2 id="h-bao-tin">Trân trọng báo tin</h2>
+      <p id="loaiLe">Lễ Tân Hôn của con chúng tôi</p>
+    </div>
+    <img class="bao-tin__anh" src="anh/bao-tin.webp" srcset="anh/bao-tin-nho.webp 760w, anh/bao-tin.webp 1300w" sizes="(min-width: 60rem) 36rem, 100vw" width="1300" height="1814" loading="lazy" alt="Chú rể và cô dâu nắm tay đưa lên cao">
+    <div class="nha nha--trai">
+      <h3 data-o="chuRe.hoTen"></h3>
+      <p class="nha__vai" data-an><span data-o="chuRe.vaiVe"></span> của</p>
+      <p data-an>Ông <span data-o="chuRe.cha"></span></p>
+      <p data-an>Bà <span data-o="chuRe.me"></span></p>
+      <p class="nha__o" data-an>Nhà trai: <span data-o="chuRe.diaChi"></span></p>
+    </div>
+    <div class="nha nha--gai">
+      <h3 data-o="coDau.hoTen"></h3>
+      <p class="nha__vai" data-an><span data-o="coDau.vaiVe"></span> của</p>
+      <p data-an>Ông <span data-o="coDau.cha"></span></p>
+      <p data-an>Bà <span data-o="coDau.me"></span></p>
+      <p class="nha__o" data-an>Nhà gái: <span data-o="coDau.diaChi"></span></p>
+    </div>
+    <p class="bao-tin__moi">Trân trọng kính mời <strong data-khach-ngan></strong> đến chung vui cùng hai gia đình chúng tôi. Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình.</p>
+  </section>
+
+  <section class="ngay" aria-labelledby="h-ngay">
+    <img class="ngay__anh" src="anh/ngay-vui.webp" srcset="anh/ngay-vui-nho.webp 760w, anh/ngay-vui.webp 1300w" sizes="(min-width: 60rem) 40rem, 100vw" width="1300" height="1502" loading="lazy" alt="Chú rể và cô dâu cười, chỉ vào chiếc nhẫn cưới trên tay">
+    <div class="ngay__lich">
+      <h2 id="h-ngay">Hẹn ngày chung vui</h2>
+      <div id="lich"></div>
+      <p class="ngay__chu"><strong data-ngay="day-du"></strong> <span data-ngay="am-lich"></span></p>
+      <p class="ngay__con" id="demNguoc"></p>
+    </div>
+  </section>
+
+  <section class="le" aria-labelledby="h-le">
+    <div class="le__canh">
+      <picture>
+        <source media="(max-width: 47.99rem)" srcset="anh/loi-vao-le-doc.webp" width="1000" height="1333">
+        <img src="anh/loi-vao-le.webp" width="2200" height="1467" loading="lazy" alt="Chú rể cầm bó hoa đứng đợi, cô dâu bước vào với khăn voan dài">
+      </picture>
+      <h2 id="h-le">Hôn lễ</h2>
+    </div>
+    <ol class="le__ds" id="suKien"></ol>
+  </section>
+
+  <section class="album" aria-labelledby="h-album">
+    <div class="album__dau">
+      <h2 id="h-album">Một vòng quanh vườn</h2>
+      <p>Bấm vào ảnh để xem lớn.</p>
+    </div>
+    <div class="album__luoi" id="album">
+      <a class="ngang" href="anh/album-01.webp"><img src="anh/album-01-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người nhìn nhau, chú rể cầm bó hoa hồng trắng"></a>
+      <a href="anh/album-02.webp"><img src="anh/album-02-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể nắm tay, cô dâu cúi cười"></a>
+      <a href="anh/album-03.webp"><img src="anh/album-03-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu với khăn voan ren và bó hoa hồng"></a>
+      <a href="anh/album-04.webp"><img src="anh/album-04-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể hôn trán cô dâu, khăn voan trải dài trên cỏ"></a>
+      <a href="anh/album-05.webp"><img src="anh/album-05-nho.webp" width="800" height="1200" loading="lazy" alt="Khăn voan viền ren xoè tròn trên lối gạch"></a>
+      <a class="ngang" href="anh/album-06.webp"><img src="anh/album-06-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người đứng trong cổng đá tròn giữa vườn hồng"></a>
+      <a class="ngang" href="anh/album-07.webp"><img src="anh/album-07-nho.webp" width="1200" height="800" loading="lazy" alt="Trước vọng lâu màu đồng xanh và hai tượng hươu"></a>
+      <a href="anh/album-08.webp"><img src="anh/album-08-nho.webp" width="800" height="1200" loading="lazy" alt="Bên đài phun nước và tháp đá"></a>
+      <a href="anh/album-09.webp"><img src="anh/album-09-nho.webp" width="800" height="1200" loading="lazy" alt="Khiêu vũ dưới tượng thiên thần, nhìn từ trên cao"></a>
+      <a href="anh/album-10.webp"><img src="anh/album-10-nho.webp" width="800" height="1200" loading="lazy" alt="Hai người nép sau bó hoa, tháp chuông phía sau"></a>
+      <a href="anh/album-11.webp"><img src="anh/album-11-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu nắm tay chú rể giữa bụi hồng"></a>
+      <a class="ngang" href="anh/album-12.webp"><img src="anh/album-12-nho.webp" width="1200" height="800" loading="lazy" alt="Hai người cầm lời thề, hai bên là hàng nến trắng"></a>
+      <a class="lon" href="anh/album-13.webp"><img src="anh/album-13.webp" width="1200" height="1800" loading="lazy" alt="Nụ hôn dưới khăn voan"></a>
+      <a class="ba" href="anh/album-14.webp"><img src="anh/album-14-nho.webp" width="800" height="1200" loading="lazy" alt="Cô dâu trong nhà kính phủ cây xanh"></a>
+      <a class="ba" href="anh/album-15.webp"><img src="anh/album-15-nho.webp" width="800" height="1200" loading="lazy" alt="Chú rể trong áo vest trắng"></a>
+    </div>
+  </section>
+
+  <section class="tra-loi" id="tra-loi" aria-labelledby="h-tra-loi">
+    <img class="tra-loi__anh" src="anh/xac-nhan.webp" srcset="anh/xac-nhan-nho.webp 760w, anh/xac-nhan.webp 1300w" sizes="(min-width: 60rem) 40rem, 100vw" width="1300" height="1755" loading="lazy" alt="Chú rể và cô dâu nghiêng người cười, nắm tay nhau">
+    <div class="tra-loi__noi-dung">
+      <h2 id="h-tra-loi">Xác nhận tham dự</h2>
+      <p id="traLoiPhu">Kính mong quý khách báo trước để hai gia đình chuẩn bị chỗ ngồi chu đáo.</p>
+      <form id="form" novalidate>
+        <div class="truong">
+          <label for="f-ten">Tên của quý khách</label>
+          <input id="f-ten" name="ten" type="text" maxlength="80" autocomplete="name" required aria-describedby="loi-ten">
+          <p class="loi" id="loi-ten" hidden>Xin cho biết tên để chúng tôi nhận ra quý khách.</p>
+        </div>
+        <fieldset class="truong" id="o-den">
+          <legend>Quý khách có đến được không?</legend>
+          <div class="chon">
+            <label><input type="radio" name="den" value="1" checked><span>Sẽ đến</span></label>
+            <label><input type="radio" name="den" value="0"><span>Không đến được</span></label>
+          </div>
+        </fieldset>
+        <div class="truong" id="o-so">
+          <label for="f-so">Tổng số người đến, tính cả quý khách</label>
+          <div class="dem">
+            <button type="button" data-buoc="-1" aria-label="Bớt một người"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <input id="f-so" name="so" type="number" inputmode="numeric" min="1" max="20" value="1" aria-describedby="loi-so">
+            <button type="button" data-buoc="1" aria-label="Thêm một người"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+          </div>
+          <p class="loi" id="loi-so" hidden>Xin cho biết có bao nhiêu người đến.</p>
+        </div>
+        <div class="truong">
+          <label for="f-loi">Lời chúc cho cô dâu, chú rể <span class="phu">(không bắt buộc)</span></label>
+          <textarea id="f-loi" name="loi" rows="4" maxlength="500"></textarea>
+        </div>
+        <p class="bay" aria-hidden="true"><label>Để trống ô này <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <button class="nut nut--dam" id="gui" type="submit">Gửi xác nhận</button>
+        <p class="bao" id="bao" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="loi-chuc" id="loiChuc" aria-labelledby="h-loi-chuc" hidden>
+    <h2 id="h-loi-chuc">Lời chúc của mọi người</h2>
+    <ul id="dsLoiChuc"></ul>
+    <button class="nut nut--vien" id="xemThem" type="button" hidden>Xem thêm lời chúc</button>
+  </section>
+
+  <footer class="ket">
+    <div class="ket__cong">
+      <img class="ket__anh" src="anh/vay-tay.webp" width="1100" height="1100" loading="lazy" alt="Chú rể vẫy tay chào, cô dâu giơ cao bó hoa">
+      <img class="ket__da" src="anh/cong-da.webp" width="1200" height="1200" loading="lazy" alt="">
+    </div>
+    <h2><span id="ketChao">Hẹn gặp</span> <span class="cum"><span data-khach-ngan></span>!</span></h2>
+    <p class="ket__ten"><span data-o="chuRe.ten"></span> <span class="lien">&amp; <span data-o="coDau.ten"></span></span></p>
+    <p id="lienHe" class="ket__goi"></p>
+  </footer>
+</main>
+
+<button class="nhac" id="nhac" type="button" aria-pressed="false" aria-label="Bật nhạc" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="gach" d="M4 4l16 17"/></svg>
+</button>
+
+<dialog class="xem" id="xem" aria-label="Xem ảnh lớn">
+  <div class="xem__dai" id="xemDai"></div>
+  <p class="xem__so" id="xemSo" aria-live="polite"></p>
+  <button class="xem__nut xem__nut--truoc" type="button" data-di="-1" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="xem__nut xem__nut--sau" type="button" data-di="1" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="xem__nut xem__nut--dong" type="button" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<noscript><p style="position:fixed;inset:auto 0 0;z-index:99;margin:0;padding:1rem;background:#fff;color:#000;text-align:center">Vui lòng bật JavaScript để xem thiệp.</p></noscript>
+<script>
+/* Nạp thong-tin.js rồi thiep.js. thong-tin.js kèm mốc thời gian: sửa xong là khách thấy ngay, không dính bản cũ trong bộ nhớ đệm.
+   Đoạn này cố ý viết bằng JavaScript đời cũ: máy quá cũ không chạy nổi thiệp thì khách vẫn đọc được thiệp dạng chữ. */
+(function () {
+  var d = document, bo = function (v) { return String(v || '').replace(/[\[\]]/g, '') };
+  function them(cha, the, chu, lop) {
+    var e = d.createElement(the);
+    if (chu) e.appendChild(d.createTextNode(chu));
+    if (lop) e.className = lop;
+    cha.appendChild(e);
+    return e;
+  }
+  function trangChu(lop) { d.documentElement.className = ''; d.body.innerHTML = ''; return them(d.body, 'main', '', 'thay ' + lop) }
+  function rotMang() {
+    var o = trangChu('thay--toi');
+    them(o, 'p', 'Chưa tải xong thiệp, có thể do mạng yếu.', 'thay__to');
+    them(o, 'button', 'Tải lại', 'nut nut--dong').onclick = function () { location.reload() };
+    if (!window.THIEP) them(o, 'p', 'Nếu bạn vừa sửa thong-tin.js mà gặp trang này: xem lại chỗ vừa sửa, có thể thiếu dấu phẩy cuối dòng, thiếu hoặc thừa dấu nháy, hay nháy bị cong thay vì thẳng.');
+  }
+  function dangChu() {
+    var T = window.THIEP, o = trangChu(''), khach = '', nha = '', i, s, m, nguoi = [T.chuRe || {}, T.coDau || {}], ds = T.suKien || [], goi = T.lienHe || [];
+    try { m = new URLSearchParams(location.search); khach = m.get('khach'); nha = m.get('nha') } catch (e) {}
+    m = them(o, 'img'); m.src = 'anh/chia-se.jpg'; m.alt = 'Chú rể và cô dâu';
+    them(o, 'p', 'Trân trọng kính mời ' + (khach || 'quý khách') + ' đến chung vui trong ngày cưới của');
+    for (i = 0; i < 2; i++) {
+      them(o, 'p', (i ? '& ' : '') + bo(nguoi[i].hoTen || nguoi[i].ten), 'thay__to');
+      m = []; if (nguoi[i].cha) m.push('ông ' + bo(nguoi[i].cha)); if (nguoi[i].me) m.push('bà ' + bo(nguoi[i].me));
+      if (m.length) them(o, 'p', (bo(nguoi[i].vaiVe) || 'Con') + ' của ' + m.join(' và '));
+    }
+    for (i = 0; i < ds.length; i++) {
+      s = ds[i]; m = /^(\d+)[\/.-](\d+)[\/.-](\d{4})$/.exec(bo(s.ngay).replace(/\s/g, ''));
+      if (s.nha && s.nha !== nha && (nha === 'trai' || nha === 'gai')) continue;      // lễ riêng của nhà kia
+      them(o, 'p', bo(s.ten), 'thay__to thay__le');
+      m = [bo(s.gio), m ? ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][new Date(m[3], m[2] - 1, m[1]).getDay()] + ', ngày ' + m[0] : ''];
+      if (m[0] || m[1]) them(o, 'p', m[0] + (m[0] && m[1] ? ', ' : '') + m[1]);
+      if (s.ghiChu) them(o, 'p', bo(s.ghiChu));
+      them(o, 'p', bo(s.noi) + (s.noi && s.diaChi ? ', ' : '') + bo(s.diaChi));
+      if (/^https?:/.test(s.banDo || '')) them(o, 'a', 'Chỉ đường').href = s.banDo;
+    }
+    for (i = 0; i < goi.length; i++) if (goi[i].soDienThoai) them(o, 'p', bo(goi[i].ten) + ': ' + bo(goi[i].soDienThoai));
+  }
+  function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
+  var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
+  nap('thong-tin.js?' + Math.floor(new Date().getTime() / 3e5), function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=2', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+})();
+</script>
+</body>
+</html>
