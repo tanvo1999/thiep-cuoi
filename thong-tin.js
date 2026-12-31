@@ -63,7 +63,7 @@ window.THIEP = {
               Dán link Google vào đây (https://script.google.com/macros/s/.../exec) thì câu
               trả lời vào thẳng bảng tính của bạn. Cách tạo link ghi ở đầu file google-trang-tinh.js.
               Nếu đặt thiệp trên hosting có PHP thì ghi 'loi-chuc.php' và chép kèm file đó.  */
-  noiNhan: '',
+  noiNhan: 'https://script.google.com/macros/s/AKfycbxX-XAcf40gt93Kh5W0EVDHQeRE9xArLmOJsNQqqzYYzRy0R0nkVYS2jMB0gcoXYUrj/exec',
   hanTraLoi: '',                     // xin khách trả lời trước ngày này. Vd: '10/01/2027'
   hienLoiChuc: true,                 // false = lời chúc chỉ hai bạn đọc, không hiện trên thiệp
 
