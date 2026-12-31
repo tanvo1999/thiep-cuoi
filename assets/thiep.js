@@ -49,6 +49,9 @@ const ngayDayDu = ng => `${THU[ng.thu]}, ngày ${hai(ng.d)} tháng ${hai(ng.t)} 
 /* link bản đồ: lấy đúng phần link trong đoạn chép từ Google Maps, thiếu https:// thì thêm vào */
 const docBanDo = v => bo(v).match(/https?:\/\/[^\s"'<>]+/)?.[0] || (/^[\w-]+(\.[\w-]+)+\/\S+$/.test(bo(v)) ? 'https://' + bo(v) : '');
 
+/* toạ độ chép từ Google Maps: "10.127338, 106.344948" */
+const docToaDo = v => { const m = bo(v).match(/^\(?(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})\)?$/); return m ? `${m[1]},${m[2]}` : '' };
+
 /* Đổi dương lịch sang âm lịch Việt Nam, theo thuật toán của Hồ Ngọc Đức (múi giờ 7) */
 const amLich = (() => {
   const { PI, sin, floor } = Math, TZ = 7;
@@ -106,10 +109,11 @@ const ngayThangAm = a => `${a.d < 10 ? 'mùng ' : ''}${a.d} tháng ${a.t}${a.nhu
 /* ---------- Điền chữ ---------- */
 const suKien = (T.suKien || []).filter(s => !nha || !s.nha || s.nha === nha)
   .map(s => {
-    const ten = bo(s.ten), g = docGio(s.gio), banDo = docBanDo(s.banDo);
+    const ten = bo(s.ten), g = docGio(s.gio), banDo = docBanDo(s.banDo), toaDo = docToaDo(s.toaDo);
     if (bo(s.gio) && !g && !chuaDien(s.gio)) loiDien.push(`${ten}: giờ "${bo(s.gio)}" chưa đúng dạng giờ:phút, vd 11:00`);
     if (bo(s.banDo) && !banDo && !chuaDien(s.banDo)) loiDien.push(`${ten}: link bản đồ phải là link chép từ Google Maps, bắt đầu bằng https://`);
-    return { ...s, ten, ng: docNgay(s.ngay, ten), g, banDo };
+    if (bo(s.toaDo) && !toaDo && !chuaDien(s.toaDo)) loiDien.push(`${ten}: toạ độ phải là dãy số chép từ Google Maps, vd 10.127338, 106.344948`);
+    return { ...s, ten, ng: docNgay(s.ngay, ten), g, banDo, toaDo };
   });
 const chinh = suKien.find(s => s.chinh) || suKien[suKien.length - 1];
 const ngayCuoi = chinh?.ng;
@@ -175,11 +179,18 @@ function linkLich(s) {
   }
   return { href: 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: tieuDe, dates: `${kieuUTC(dau)}/${kieuUTC(cuoi)}`, location: noi }), target: '_blank', rel: 'noopener' };
 }
+/* Khung bản đồ Google: khách cuộn tới gần mới nạp, lúc mở thiệp không phải tải thêm. Ảnh vệ tinh có tên đường, đủ rộng để thấy chợ và quốc lộ. */
+function khungBanDo(s) {
+  const o = tao('div', { className: 'le__map' }, 'Đang tải bản đồ…');
+  const nap = () => o.append(tao('iframe', { title: `Bản đồ đến ${bo(s.noi) || s.ten}`, src: 'https://www.google.com/maps?' + new URLSearchParams({ q: s.toaDo, t: 'h', z: 14, hl: 'vi', output: 'embed' }) }));
+  new IntersectionObserver((ds, mat) => { if (ds.some(x => x.isIntersecting)) { mat.disconnect(); nap() } }, { rootMargin: '700px 0px' }).observe(o);
+  return o;
+}
 $('#suKien').append(...suKien.map(s => {
   const noi = bo(s.noi), diaChi = bo(s.diaChi);
   /* tư gia mà không có link bản đồ thì không hiện "Chỉ đường": tìm theo tên ấp dễ dẫn khách đi sai chỗ */
   const banDo = s.banDo || !/^tư gia/i.test(noi) && (noi || diaChi) && 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: 1, query: [noi, diaChi].filter(Boolean).join(', ') });
-  return tao('li', {},
+  return tao('li', { className: s.toaDo ? 'co-map' : '' },
     s.g && tao('span', { className: 'le__gio' }, `${hai(s.g.h)}:${hai(s.g.p)}`),
     tao('h3', {}, s.ten),
     s.ng && tao('p', {}, ngayDayDu(s.ng)),
@@ -187,6 +198,7 @@ $('#suKien').append(...suKien.map(s => {
     bo(s.ghiChu) && tao('p', { className: 'mo' }, bo(s.ghiChu)),
     noi && tao('p', { className: 'le__noi' }, noi),
     diaChi && tao('p', {}, ...cumDiaChi(diaChi)),
+    s.toaDo && khungBanDo(s),
     tao('div', { className: 'le__nut' },
       banDo && tao('a', { href: banDo, target: '_blank', rel: 'noopener', 'aria-label': `Chỉ đường đến ${s.ten}` }, 'Chỉ đường'),
       s.ng && s.g && tao('a', { ...linkLich(s), 'aria-label': `Lưu ${s.ten} vào lịch` }, 'Lưu vào lịch')));
@@ -393,7 +405,7 @@ if (CHO && T.hienLoiChuc !== false && location.protocol !== 'file:')
 
 /* ---------- Nhãn bản nháp: liệt kê chỗ còn trong ngoặc vuông ---------- */
 {
-  const TEN = { ten: 'tên', hoTen: 'họ tên', vaiVe: 'thứ bậc', cha: 'tên cha', me: 'tên mẹ', diaChi: 'địa chỉ', ngay: 'ngày', gio: 'giờ', ghiChu: 'ghi chú', noi: 'nơi tổ chức', banDo: 'link bản đồ', soDienThoai: 'số điện thoại' };
+  const TEN = { ten: 'tên', hoTen: 'họ tên', vaiVe: 'thứ bậc', cha: 'tên cha', me: 'tên mẹ', diaChi: 'địa chỉ', ngay: 'ngày', gio: 'giờ', ghiChu: 'ghi chú', noi: 'nơi tổ chức', banDo: 'link bản đồ', toaDo: 'toạ độ', soDienThoai: 'số điện thoại' };
   const nhom = [['Chú rể', T.chuRe], ['Cô dâu', T.coDau], ...(T.suKien || []).map(s => [bo(s.ten), s]), ...(T.lienHe || []).map(l => [`Điện thoại ${bo(l.ten).toLowerCase()}`, l])]
     .map(([ten, o]) => [ten, Object.entries(o || {}).filter(([, v]) => chuaDien(v)).map(([k]) => TEN[k] || k)]).filter(([, v]) => v.length);
   let dong = nhom.map(([ten, v]) => `${ten}: ${v.join(', ')}`), dem = nhom.reduce((s, [, v]) => s + v.length, 0);

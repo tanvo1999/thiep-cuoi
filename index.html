@@ -23,7 +23,7 @@
 <link rel="icon" href="anh/icon.png">
 <link rel="apple-touch-icon" href="anh/icon.png">
 <link rel="preload" as="image" href="anh/cong-da.webp">
-<link rel="stylesheet" href="assets/thiep.css?v=2">
+<link rel="stylesheet" href="assets/thiep.css?v=3">
 </head>
 <body>
 
@@ -242,7 +242,7 @@
   function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
   var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
   nap('thong-tin.js?' + Math.floor(new Date().getTime() / 3e5), function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
-  if (!cu) nap('assets/thiep.js?v=2', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=3', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
 })();
 </script>
 </body>

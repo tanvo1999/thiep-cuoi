@@ -42,7 +42,9 @@ window.THIEP = {
      chinh: true = ngày này được lấy làm ngày cưới ở đầu thiệp, tờ lịch, đếm ngược.
      banDo: dán link Google Maps thì thiệp hiện nút "Chỉ đường".
             Nhà hàng để trống thì thiệp tự tìm theo tên. Tư gia để trống thì không có nút,
-            vì tìm theo tên ấp rất dễ dẫn khách đi sai chỗ.                            */
+            vì tìm theo tên ấp rất dễ dẫn khách đi sai chỗ.
+     toaDo: dãy số toạ độ trên Google Maps (bấm giữ vào đúng chỗ, chép dãy số hiện ra) thì
+            thiệp hiện khung bản đồ. Để trống '' là không hiện khung.                   */
   suKien: [
     {
       ten: 'Lễ Tân Hôn',
@@ -51,7 +53,8 @@ window.THIEP = {
       ngay: '17/01/2027', gio: '11:00', ghiChu: '',
       noi: 'Tư gia nhà trai',
       diaChi: 'Ấp Tân Quới, Đồng Khởi, Vĩnh Long (Bến Tre)',
-      banDo: ''
+      banDo: 'https://maps.app.goo.gl/zZomc11n5CyaJN1U7',
+      toaDo: '10.127338, 106.344948'
     }
   ],
 
