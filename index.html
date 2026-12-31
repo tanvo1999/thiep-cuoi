@@ -28,13 +28,13 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/viaoda.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/alegreya-sans-500.woff2" crossorigin>
-<link rel="preload" as="script" href="assets/thiep.js?v=7">
+<link rel="preload" as="script" href="assets/thiep.js?v=8">
 <script>
 /* thong-tin.js kèm mốc thời gian: sửa xong là khách thấy ngay, không dính bản cũ trong bộ nhớ đệm. Gọi tải ngay ở đây, kẻo trình duyệt xếp nó sau ảnh vườn */
 var THONG_TIN = 'thong-tin.js?' + Math.floor(new Date().getTime() / 3e5);
 (function (l) { l.rel = 'preload'; l.as = 'script'; l.href = THONG_TIN; document.head.appendChild(l) })(document.createElement('link'));
 </script>
-<link rel="stylesheet" href="assets/thiep.css?v=7">
+<link rel="stylesheet" href="assets/thiep.css?v=8">
 </head>
 <body>
 
@@ -265,7 +265,7 @@ var THONG_TIN = 'thong-tin.js?' + Math.floor(new Date().getTime() / 3e5);
   function nap(f, xong) { var s = d.createElement('script'); s.src = f; s.async = false; s.onload = xong; s.onerror = rotMang; d.body.appendChild(s) }
   var cu = !(window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1'));
   nap(THONG_TIN, function () { if (!window.THIEP) rotMang(); else if (cu) dangChu() });
-  if (!cu) nap('assets/thiep.js?v=7', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
+  if (!cu) nap('assets/thiep.js?v=8', function () { if (window.THIEP && !window.THIEP.daChay) dangChu() });
 })();
 </script>
 </body>

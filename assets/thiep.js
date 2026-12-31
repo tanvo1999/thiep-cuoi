@@ -214,7 +214,7 @@ $('#lienHe').append(...lienHe.map(l => tao('a', { href: chuaDien(l.soDienThoai) 
 const nhac = (() => {
   const nut = $('#nhac'), file = bo(T.nhac);
   if (!file) return { bat() {} };
-  const may = new Audio(); may.preload = 'none'; may.loop = true; may.volume = .5; may.src = file;
+  const may = new Audio(); may.preload = 'none'; may.loop = true; may.volume = .7; may.src = file;
   let muon = false;
   const ve = () => { const dang = !may.paused; nut.setAttribute('aria-pressed', dang); nut.setAttribute('aria-label', dang ? 'Tắt nhạc' : 'Bật nhạc') };
   const phat = () => may.play().catch(() => {}).finally(ve);
@@ -324,7 +324,7 @@ const diAnh = b => denAnh(Math.min(anhAlbum.length - 1, Math.max(0, dangXem + b)
 xem.addEventListener('click', e => { const n = e.target.closest('button'); if (n) 'dong' in n.dataset ? xem.close() : diAnh(+n.dataset.di) });
 xem.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); diAnh(e.key === 'ArrowLeft' ? -1 : 1) } });
 xem.addEventListener('close', () => { goc.style.overflow = ''; anhAlbum[dangXem].focus({ preventScroll: true }); if (history.state?.xem) history.back() });
-addEventListener('popstate', () => { history.scrollRestoration = 'auto'; if (xem.open) xem.close() });
+addEventListener('popstate', () => { if (xem.open) xem.close(); setTimeout(() => history.scrollRestoration = 'auto') });      // Safari khôi phục chỗ cuộn sau sự kiện này, nên đổi lại muộn một nhịp
 addEventListener('resize', () => { if (xem.open) denAnh(dangXem) });
 
 /* ---------- Xác nhận tham dự và lời chúc: gửi tới noiNhan trong thong-tin.js, chưa có nơi nhận thì ẩn cả phần này ---------- */

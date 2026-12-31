@@ -78,5 +78,5 @@ window.THIEP = {
   /* ---------- Nhạc nền ----------
      Phát khi khách bấm "Mở thiệp". Đổi bài: chép file vào thư mục nhac rồi sửa tên.
      Để trống '' là không có nhạc.                                               */
-  nhac: 'nhac/nhac-nen.m4a'
+  nhac: 'nhac/em-dong-y.m4a'
 };
